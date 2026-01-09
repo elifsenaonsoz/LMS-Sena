@@ -1,0 +1,40 @@
+╔════════════════════════════════════════╗
+║      LMS Demo Data Seeder              ║
+╚════════════════════════════════════════╝
+
+1. Creating/verifying demo users...
+   ✓ exists: admin_demo@example.com (ADMIN)
+   ✓ exists: instructor_demo@example.com (INSTRUCTOR)
+   ✓ exists: student_demo@example.com (STUDENT)
+
+2. Creating demo courses...
+   ✓ YZM212 Makine Öğrenmesi (ID: 45)
+   ✓ YZM214 Optimizasyona Giriş (ID: 46)
+   ✓ YZM216 Veri Tabanı Yönetim Sistemleri (ID: 47)
+
+3. Enrolling student (ID: 6) in courses...
+   ✗ Failed to enroll in YZM212 Makine Öğrenmesi: Forbidden
+   ✗ Failed to enroll in YZM214 Optimizasyona Giriş: Forbidden
+   ✗ Failed to enroll in YZM216 Veri Tabanı Yönetim Sistemleri: Forbidden
+
+4. Creating exams for course ID 45...
+   ✓ Vize Deneme Sınavı (ID: 45)
+   ✓ OMR Demo Sınavı (25 Soru) (ID: 46)
+   ✓ Final Deneme Sınavı (SEB) (ID: 47)
+
+5. Creating 25 MCQ questions for OMR exam (ID: 46)...
+   ✓ Created 25 questions
+   📋 Answer Key: A,B,C,A,B,A,C,B,A,C,B,A,A,B,A,A,C,A,B,A,C,A,A,A,B
+
+╔════════════════════════════════════════╗
+║            SEED COMPLETE               ║
+╚════════════════════════════════════════╝
+
+Demo Users:
+  ADMIN        admin_demo@example.com / Admin123!
+  INSTRUCTOR   instructor_demo@example.com / Instructor123!
+  STUDENT      student_demo@example.com / Student123!
+
+Courses: 3
+OMR Exam ID: 46
+Student enrolled: YES

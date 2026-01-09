@@ -1,0 +1,715 @@
+/**
+ * OMR V2 - Styles (AppShell Integrated)
+ * Mevcut LMS teması ile uyumlu
+ */
+
+/* ==================== Container ==================== */
+.omr-v2-container {
+    display: grid;
+    gap: 16px;
+}
+
+.omr-v2-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .omr-v2-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== Cards ==================== */
+.omr-v2-container .card {
+    background: var(--panel, #fff);
+    border: 1px solid var(--border-subtle, #e5e7eb);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.omr-v2-container .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    color: var(--text-primary, #111827);
+}
+
+/* ==================== Form Elements ==================== */
+.omr-v2-container .form-group {
+    display: grid;
+    gap: 6px;
+}
+
+.omr-v2-container .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary, #6b7280);
+}
+
+/* ==================== Inline Spinner ==================== */
+.omr-inline-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-subtle, #e5e7eb);
+    border-top-color: var(--primary, #3b82f6);
+    border-radius: 50%;
+    animation: omr-spin 1s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes omr-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== Image Input ==================== */
+.omr-dropzone {
+    border: 2px dashed var(--border-subtle, #d1d5db);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg-subtle, #f9fafb);
+}
+
+.omr-dropzone:hover,
+.omr-dropzone.active {
+    border-color: var(--primary, #3b82f6);
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.omr-dropzone.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.omr-dropzone-content svg {
+    color: var(--text-tertiary, #9ca3af);
+    margin-bottom: 8px;
+}
+
+.omr-dropzone-title {
+    font-weight: 500;
+    color: var(--text-primary, #374151);
+    margin: 0 0 4px 0;
+    font-size: 0.9rem;
+}
+
+.omr-dropzone-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-tertiary, #9ca3af);
+    margin: 0;
+}
+
+.omr-previews {
+    margin-top: 12px;
+}
+
+.omr-previews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary, #6b7280);
+}
+
+.omr-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 6px;
+}
+
+.omr-preview-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle, #e5e7eb);
+}
+
+.omr-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.omr-preview-remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.omr-preview-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2px 4px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 0.55rem;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ==================== Processing View ==================== */
+.omr-processing {
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--bg-subtle, #f9fafb);
+    margin-bottom: 16px;
+}
+
+.omr-processing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.omr-processing-header h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.omr-debug-badge {
+    font-size: 0.6rem;
+    background: var(--warning, #f59e0b);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.omr-progress-bar {
+    height: 6px;
+    background: var(--border-subtle, #e5e7eb);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.omr-progress-fill {
+    height: 100%;
+    background: var(--primary, #3b82f6);
+    transition: width 0.3s ease;
+}
+
+.omr-steps {
+    display: grid;
+    gap: 6px;
+}
+
+.omr-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text-tertiary, #9ca3af);
+}
+
+.omr-step.active {
+    color: var(--primary, #3b82f6);
+    font-weight: 500;
+}
+
+.omr-step.done {
+    color: var(--success, #22c55e);
+}
+
+.omr-step-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--border-subtle, #e5e7eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+.omr-step.active .omr-step-indicator {
+    background: var(--primary, #3b82f6);
+    color: white;
+}
+
+.omr-step.done .omr-step-indicator {
+    background: var(--success, #22c55e);
+    color: white;
+}
+
+/* ==================== Review Panel ==================== */
+.omr-review-empty {
+    padding: 32px;
+    text-align: center;
+    color: var(--text-tertiary, #9ca3af);
+    font-size: 0.9rem;
+}
+
+.omr-review-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.omr-stat-card {
+    background: var(--bg-subtle, #f9fafb);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    border-left: 3px solid var(--border-subtle, #d1d5db);
+}
+
+.omr-stat-card.marked {
+    border-left-color: var(--success, #22c55e);
+}
+
+.omr-stat-card.blank {
+    border-left-color: var(--warning, #f59e0b);
+}
+
+.omr-stat-card.invalid {
+    border-left-color: var(--error, #ef4444);
+}
+
+.omr-stat-card.confidence {
+    border-left-color: var(--primary, #3b82f6);
+}
+
+.omr-stat-value {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary, #111827);
+}
+
+.omr-stat-label {
+    font-size: 0.7rem;
+    color: var(--text-tertiary, #9ca3af);
+}
+
+.omr-overlay-container {
+    margin-bottom: 16px;
+}
+
+.omr-overlay-container h4 {
+    font-size: 0.8rem;
+    margin: 0 0 8px 0;
+}
+
+.omr-overlay-image {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle, #e5e7eb);
+}
+
+.omr-question-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+}
+
+.omr-question-card {
+    background: var(--panel, #fff);
+    border: 1px solid var(--border-subtle, #e5e7eb);
+    border-radius: 8px;
+    padding: 8px;
+    position: relative;
+}
+
+.omr-question-card.status-marked {
+    border-color: var(--success, #22c55e);
+    background: rgba(34, 197, 94, 0.05);
+}
+
+.omr-question-card.status-blank {
+    border-color: var(--warning, #f59e0b);
+    background: rgba(245, 158, 11, 0.05);
+}
+
+.omr-question-card.status-invalid {
+    border-color: var(--error, #ef4444);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.omr-question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.omr-question-number {
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: var(--text-secondary, #6b7280);
+}
+
+.omr-question-status {
+    font-size: 0.55rem;
+    padding: 1px 4px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.omr-question-status.status-marked {
+    background: var(--success, #22c55e);
+    color: white;
+}
+
+.omr-question-status.status-blank {
+    background: var(--warning, #f59e0b);
+    color: white;
+}
+
+.omr-question-status.status-invalid {
+    background: var(--error, #ef4444);
+    color: white;
+}
+
+.omr-question-answer {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.omr-multi-mark {
+    color: var(--error, #ef4444);
+    font-size: 0.8rem;
+}
+
+.omr-question-confidence {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.omr-confidence-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--border-subtle, #e5e7eb);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.omr-confidence-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.omr-confidence-fill.high {
+    background: var(--success, #22c55e);
+}
+
+.omr-confidence-fill.medium {
+    background: var(--primary, #3b82f6);
+}
+
+.omr-confidence-fill.low {
+    background: var(--warning, #f59e0b);
+}
+
+.omr-confidence-fill.ambiguous {
+    background: var(--error, #ef4444);
+}
+
+.omr-confidence-value {
+    font-size: 0.6rem;
+    color: var(--text-tertiary, #9ca3af);
+    min-width: 24px;
+    text-align: right;
+}
+
+.omr-confidence-breakdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-dark, #1f2937);
+    color: white;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.6rem;
+    z-index: 10;
+    margin-top: 4px;
+}
+
+.omr-question-card:hover .omr-confidence-breakdown {
+    display: block;
+}
+
+.omr-breakdown-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ==================== Page Navigation ==================== */
+.omr-page-nav {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+/* ==================== Export Panel ==================== */
+.omr-export {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle, #e5e7eb);
+}
+
+.omr-export-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.omr-export-header h3 {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.omr-export-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.omr-export-info {
+    background: var(--bg-subtle, #f9fafb);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+.omr-info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+.omr-info-row:last-child {
+    margin-bottom: 0;
+}
+
+.omr-info-row code {
+    background: var(--border-subtle, #e5e7eb);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+}
+
+.omr-export-summary {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.omr-summary-stat {
+    text-align: center;
+    padding: 10px 6px;
+    background: var(--bg-subtle, #f9fafb);
+    border-radius: 8px;
+}
+
+.omr-summary-stat.correct {
+    border-bottom: 2px solid var(--success, #22c55e);
+}
+
+.omr-summary-stat.blank {
+    border-bottom: 2px solid var(--warning, #f59e0b);
+}
+
+.omr-summary-stat.invalid {
+    border-bottom: 2px solid var(--error, #ef4444);
+}
+
+.omr-summary-stat.confidence {
+    border-bottom: 2px solid var(--primary, #3b82f6);
+}
+
+.omr-summary-value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary, #111827);
+}
+
+.omr-summary-label {
+    font-size: 0.6rem;
+    color: var(--text-tertiary, #9ca3af);
+    text-transform: uppercase;
+}
+
+/* ==================== Alerts ==================== */
+.omr-error-box,
+.omr-warning-box,
+.omr-info-box,
+.omr-success-box {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+.omr-error-box {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--error, #ef4444);
+    color: #991b1b;
+}
+
+.omr-warning-box {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--warning, #f59e0b);
+    color: #92400e;
+}
+
+.omr-info-box {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--primary, #3b82f6);
+    color: #1e40af;
+}
+
+.omr-success-box {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid var(--success, #22c55e);
+    color: #166534;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==================== OpenCV Status Banner (Compact) ==================== */
+.omr-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.omr-status-banner.loading {
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid var(--primary, #3b82f6);
+    color: var(--text-primary, #1e40af);
+}
+
+.omr-status-banner.error {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid var(--error, #ef4444);
+    color: #991b1b;
+}
+
+.omr-status-icon {
+    font-size: 1rem;
+}
+
+.omr-status-text {
+    flex: 1;
+}
+
+.omr-slow-hint {
+    color: var(--text-tertiary, #6b7280);
+    font-size: 0.8rem;
+}
+
+.omr-pending-hint {
+    font-size: 0.8rem;
+    color: var(--success, #16a34a);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.omr-status-hint {
+    font-size: 0.8rem;
+    color: var(--success, #16a34a);
+    font-weight: 500;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* ==================== Pending Input Notice ==================== */
+.omr-pending-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid var(--success, #22c55e);
+    color: #166534;
+    font-size: 0.8rem;
+}
+
+.omr-pending-icon {
+    font-size: 1rem;
+}
+
+/* ==================== Process Section ==================== */
+.omr-process-section {
+    display: grid;
+    gap: 6px;
+}
+
+.omr-auto-start-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--success, #16a34a);
+    font-weight: 500;
+    padding: 4px 8px;
+    background: rgba(34, 197, 94, 0.08);
+    border-radius: 6px;
+}
+
+/* ==================== Small Button Variant ==================== */
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+}
+
+/* ==================== Threshold Info ==================== */
+.omr-threshold-info {
+    font-size: 0.75rem;
+    color: var(--text-tertiary, #9ca3af);
+    padding: 8px 10px;
+    background: var(--bg-subtle, #f3f4f6);
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.omr-threshold-info code {
+    background: var(--border-subtle, #e5e7eb);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+}

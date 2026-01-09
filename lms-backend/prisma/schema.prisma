@@ -1,0 +1,508 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  INSTRUCTOR
+  STUDENT
+}
+
+enum QuestionType {
+  MCQ
+  MULTI_SELECT
+  TRUE_FALSE
+  MATCHING
+  FILL_BLANK
+  ORDERING
+  SHORT_ANSWER
+  LONG_ANSWER
+  FILE_UPLOAD
+  CALCULATION
+  HOTSPOT
+  CODE_EXECUTION
+  NUMERIC
+  DATE
+  SCALE
+}
+
+enum ContentItemType {
+  RICH_TEXT
+  VIDEO_URL
+  PDF_URL
+  LINK_URL
+  SCORM_URL
+  H5P_URL
+}
+
+enum ExamSectionMode {
+  FIXED
+  RANDOM
+}
+
+enum SubmissionStatus {
+  IN_PROGRESS
+  SUBMITTED
+  GRADED
+}
+
+enum GradeStatus {
+  DRAFT
+  FINAL
+}
+
+model User {
+  id                    Int                    @id @default(autoincrement())
+  name                  String
+  email                 String                 @unique
+  password              String
+  role                  Role
+  courses               Course[]               @relation("InstructorCourses")
+  enrollments           Enrollment[]
+  examSubmissions       ExamSubmission[]
+  sebUnlocks            ExamSebUnlock[]
+  assignmentSubmissions AssignmentSubmission[]
+  courseProgresses      CourseProgress[]
+  contentItemProgresses ContentItemProgress[]
+  courseUnlocks         CourseUnlock[]
+  contentItemUnlocks    ContentItemUnlock[]
+  gradeEntries          GradeEntry[]           @relation("UserGradeEntries")
+}
+
+model Course {
+  id            Int                  @id @default(autoincrement())
+  title         String
+  description   String
+  instructor    User                 @relation("InstructorCourses", fields: [instructorId], references: [id])
+  instructorId  Int
+  enrollments   Enrollment[]
+  exams         Exam[]
+  assignments   Assignment[]
+  modules       CourseModule[]
+  prerequisites CoursePrerequisite[] @relation("CoursePrereqCourse")
+  requiredBy    CoursePrerequisite[] @relation("CoursePrereqPrereq")
+  progresses    CourseProgress[]
+  unlocks       CourseUnlock[]
+  gradeItems    GradeItem[]          @relation("CourseGradeItems")
+}
+
+model Enrollment {
+  id        Int     @id @default(autoincrement())
+  user      User    @relation(fields: [userId], references: [id])
+  userId    Int
+  course    Course  @relation(fields: [courseId], references: [id])
+  courseId  Int
+  groupName String? @map("group_name")
+
+  @@unique([userId, courseId])
+}
+
+model Exam {
+  id            Int              @id @default(autoincrement())
+  course        Course           @relation(fields: [courseId], references: [id])
+  courseId      Int
+  title         String
+  duration      Int
+  sebRequired   Boolean          @default(false) @map("seb_required")
+  sebPassword   String?          @map("seb_password")
+  proctoringRequired Boolean     @default(false) @map("proctoring_required")
+  
+  // SEB Configuration
+  requireSEB         Boolean  @default(false) @map("require_seb")
+  examPasswordHash   String?  @map("exam_password_hash")
+  sebConfigPath      String?  @map("seb_config_path")
+  sebConfigFileName  String?  @map("seb_config_file_name")
+  sebBrowserExamKey  String?  @map("seb_browser_exam_key")
+  
+  blueprintJson Json?            @map("blueprint_json") @db.JsonB
+  questions     Question[]
+  submissions   ExamSubmission[]
+  sebUnlocks    ExamSebUnlock[]
+  blueprint     ExamBlueprint?
+  gradeItems    GradeItem[]
+}
+
+model Question {
+  id                Int                        @id @default(autoincrement())
+  exam              Exam                       @relation(fields: [examId], references: [id])
+  examId            Int
+  question_text     String
+  prompt            String?
+  type              QuestionType               @default(MCQ)
+  points            Int                        @default(1)
+  data              Json?
+  difficulty        Int?
+  option_a          String?
+  option_b          String?
+  option_c          String?
+  option_d          String?
+  correct_answer    String
+  tfCorrect         Boolean?                   @map("tf_correct")
+  blankAnswer       String?                    @map("blank_answer")
+  orderingItems     String[]                   @default([]) @map("ordering_items")
+  submissionAnswers ExamSubmissionAnswer[]
+  categories        QuestionCategoryQuestion[]
+  tags              QuestionTagQuestion[]
+  rubric            Rubric?
+  sectionLinks      ExamSectionQuestion[]
+  attemptQuestions  AttemptQuestion[]
+}
+
+model ExamSubmission {
+  id               Int                    @id @default(autoincrement())
+  exam             Exam                   @relation(fields: [examId], references: [id])
+  examId           Int
+  student          User                   @relation(fields: [studentId], references: [id])
+  studentId        Int
+  status           SubmissionStatus       @default(IN_PROGRESS)
+  score            Int?
+  pointsEarned     Float?
+  maxPoints        Float?
+  startedAt        DateTime               @default(now())
+  submittedAt      DateTime?
+  answers          ExamSubmissionAnswer[]
+  attemptQuestions AttemptQuestion[]
+  plagiarismChecks PlagiarismCheck[]
+  proctoringSession ProctoringSession?
+
+  @@unique([examId, studentId])
+}
+
+model ExamSubmissionAnswer {
+  id             Int            @id @default(autoincrement())
+  submission     ExamSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  submissionId   Int
+  question       Question       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId     Int
+  answer         String?
+  answerJson     Json?
+  autoScore      Float?
+  maxScore       Float?
+  requiresManual Boolean        @default(false)
+  manualScore    Float?
+  feedback       String?
+
+  @@unique([submissionId, questionId])
+}
+
+model ExamSebUnlock {
+  id        Int      @id @default(autoincrement())
+  exam      Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  examId    Int
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentId Int
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@unique([examId, studentId])
+}
+
+model Assignment {
+  id          Int                    @id @default(autoincrement())
+  course      Course                 @relation(fields: [courseId], references: [id])
+  courseId    Int
+  title       String
+  description String?
+  dueAt       DateTime?
+  createdAt   DateTime               @default(now())
+  submissions AssignmentSubmission[]
+}
+
+model AssignmentSubmission {
+  id           Int        @id @default(autoincrement())
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  assignmentId Int
+  student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentId    Int
+  filePath     String
+  fileName     String
+  mimeType     String
+  createdAt    DateTime   @default(now())
+
+  @@unique([assignmentId, studentId])
+}
+
+model QuestionCategory {
+  id           Int                        @id @default(autoincrement())
+  name         String                     @unique
+  createdAt    DateTime                   @default(now())
+  questions    QuestionCategoryQuestion[]
+  examSections ExamSection[]              @relation("ExamSectionCategory")
+}
+
+model QuestionTag {
+  id           Int                   @id @default(autoincrement())
+  name         String                @unique
+  createdAt    DateTime              @default(now())
+  questions    QuestionTagQuestion[]
+  examSections ExamSection[]         @relation("ExamSectionTag")
+}
+
+model QuestionCategoryQuestion {
+  question   Question         @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId Int
+  category   QuestionCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId Int
+
+  @@id([questionId, categoryId])
+}
+
+model QuestionTagQuestion {
+  question   Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId Int
+  tag        QuestionTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  tagId      Int
+
+  @@id([questionId, tagId])
+}
+
+model Rubric {
+  id          Int      @id @default(autoincrement())
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId  Int      @unique
+  criteria    Json
+  maxPoints   Int
+  descriptors Json?
+  createdAt   DateTime @default(now())
+}
+
+model ExamBlueprint {
+  id       Int           @id @default(autoincrement())
+  exam     Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  examId   Int           @unique
+  sections ExamSection[]
+}
+
+model ExamSection {
+  id               Int                   @id @default(autoincrement())
+  blueprint        ExamBlueprint         @relation(fields: [blueprintId], references: [id], onDelete: Cascade)
+  blueprintId      Int
+  order            Int                   @default(0)
+  mode             ExamSectionMode
+  count            Int
+  category         QuestionCategory?     @relation("ExamSectionCategory", fields: [categoryId], references: [id])
+  categoryId       Int?
+  tag              QuestionTag?          @relation("ExamSectionTag", fields: [tagId], references: [id])
+  tagId            Int?
+  difficulty       Int?
+  questions        ExamSectionQuestion[]
+  attemptQuestions AttemptQuestion[]
+
+  @@index([blueprintId, order])
+}
+
+model ExamSectionQuestion {
+  id         Int         @id @default(autoincrement())
+  section    ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  sectionId  Int
+  question   Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId Int
+  order      Int         @default(0)
+
+  @@unique([sectionId, questionId])
+  @@index([sectionId, order])
+}
+
+model AttemptQuestion {
+  id         Int            @id @default(autoincrement())
+  attempt    ExamSubmission @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  attemptId  Int
+  question   Question       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId Int
+  order      Int            @default(0)
+  section    ExamSection?   @relation(fields: [sectionId], references: [id])
+  sectionId  Int?
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId, order])
+}
+
+model GradeItem {
+  id        Int          @id @default(autoincrement())
+  course    Course?      @relation("CourseGradeItems", fields: [courseId], references: [id], onDelete: Cascade)
+  courseId  Int?
+  exam      Exam?        @relation(fields: [examId], references: [id], onDelete: Cascade)
+  examId    Int?
+  name      String
+  maxPoints Float
+  weight    Float?
+  createdAt DateTime     @default(now())
+  entries   GradeEntry[]
+
+  @@index([courseId])
+  @@index([examId])
+}
+
+model GradeEntry {
+  id           Int         @id @default(autoincrement())
+  gradeItem    GradeItem   @relation(fields: [gradeItemId], references: [id], onDelete: Cascade)
+  gradeItemId  Int
+  user         User        @relation("UserGradeEntries", fields: [userId], references: [id], onDelete: Cascade)
+  userId       Int
+  pointsEarned Float
+  status       GradeStatus @default(DRAFT)
+  feedback     String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@unique([gradeItemId, userId])
+  @@index([userId])
+}
+
+model PlagiarismCheck {
+  id           Int            @id @default(autoincrement())
+  submission   ExamSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  submissionId Int
+  score        Float
+  details      Json
+  createdAt    DateTime       @default(now())
+
+  @@index([submissionId])
+}
+
+model CourseModule {
+  id          Int                 @id @default(autoincrement())
+  course      Course              @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId    Int
+  title       String
+  description String?
+  order       Int                 @default(0)
+  items       CourseContentItem[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@index([courseId, order])
+}
+
+model CourseContentItem {
+  id           Int                   @id @default(autoincrement())
+  module       CourseModule          @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  moduleId     Int
+  title        String
+  type         ContentItemType
+  order        Int                   @default(0)
+  content      String
+  url          String?
+  meta         Json?
+  accessStart  DateTime?
+  accessEnd    DateTime?
+  accessGroup  String?               @map("access_group")
+  passwordHash String?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  progresses   ContentItemProgress[]
+  unlocks      ContentItemUnlock[]
+
+  @@index([moduleId, order])
+}
+
+model CoursePrerequisite {
+  courseId             Int
+  prerequisiteCourseId Int
+  course               Course @relation("CoursePrereqCourse", fields: [courseId], references: [id], onDelete: Cascade)
+  prerequisiteCourse   Course @relation("CoursePrereqPrereq", fields: [prerequisiteCourseId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, prerequisiteCourseId])
+}
+
+model CourseProgress {
+  id              Int       @id @default(autoincrement())
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId          Int
+  course          Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId        Int
+  progressPercent Float     @default(0)
+  completedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+}
+
+model ContentItemProgress {
+  id          Int               @id @default(autoincrement())
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int
+  item        CourseContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemId      Int
+  completedAt DateTime?
+  createdAt   DateTime          @default(now())
+
+  @@unique([userId, itemId])
+  @@index([itemId])
+}
+
+model CourseUnlock {
+  id        Int      @id @default(autoincrement())
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId  Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([courseId, userId])
+}
+
+model ContentItemUnlock {
+  id        Int               @id @default(autoincrement())
+  item      CourseContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemId    Int
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime          @default(now())
+
+  @@unique([itemId, userId])
+  @@index([itemId])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  eventType  String
+  userId     Int?
+  targetId   Int?
+  targetType String?
+  ip         String?
+  userAgent  String?
+  details    String?
+  timestamp  DateTime @default(now())
+
+  @@index([eventType])
+  @@index([userId])
+  @@index([timestamp])
+}
+
+model ProctoringSession {
+  id             Int               @id @default(autoincrement())
+  submission     ExamSubmission    @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  submissionId   Int               @unique
+  startTime      DateTime          @default(now())
+  endTime        DateTime?
+  status         String            @default("ACTIVE") // ACTIVE, CLOSED, FLAGGED
+  integrityScore Int               @default(100)
+  events         ProctoringEvent[]
+  createdAt      DateTime          @default(now())
+
+  @@index([submissionId])
+}
+
+model ProctoringEvent {
+  id        Int               @id @default(autoincrement())
+  session   ProctoringSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId Int
+  type      String            // FACE_LOST, MULTIPLE_FACES, TAB_SWITCH, SCREEN_CHANGE, NO_ID
+  severity  String            // INFO, WARNING, CRITICAL
+  details   Json?
+  snapshot  String?
+  timestamp DateTime          @default(now())
+
+  @@index([sessionId])
+  @@index([type])
+}

@@ -1,0 +1,54 @@
+=== REALITY CHECK Thu Jan  8 15:37:59 +03 2026 ===
+PWD: /Users/elifsena/Desktop/Savas_Final
+
+=== Versions ===
+v25.2.1
+11.6.2
+Python 3.11.8
+
+=== Directories ===
+total 200
+drwxr-xr-x@ 16 elifsena  staff    512 Jan  8 15:37 .
+drwx------@ 40 elifsena  staff   1280 Jan  8 14:26 ..
+-rw-r--r--@  1 elifsena  staff  10244 Jan  8 14:25 .DS_Store
+-rw-r--r--@  1 elifsena  staff   2938 Jan  8 14:54 CHECKLIST.md
+-rw-r--r--@  1 elifsena  staff   2373 Jan  8 14:54 DEMO_SCRIPT.md
+drwxr-xr-x@  4 elifsena  staff    128 Jan  8 14:26 fixtures
+-rw-r--r--@  1 elifsena  staff  72165 Dec 28 16:34 LMS_Yazilim_Sozlesmesi_v2.pdf
+drwxr-xr-x@ 20 elifsena  staff    640 Jan  7 22:01 lms-backend
+drwxr-xr-x@  7 elifsena  staff    224 Jan  8 14:17 lms-desktop
+drwxr-xr-x  15 elifsena  staff    480 Jan  5 20:51 lms-frontend
+drwxr-xr-x@ 11 elifsena  staff    352 Jan  8 14:53 lms-mobile
+drwxr-xr-x@ 27 elifsena  staff    864 Jan  8 15:13 logs
+-rw-r--r--@  1 elifsena  staff   1145 Jan  5 21:45 README.md
+-rw-r--r--@  1 elifsena  staff   1885 Jan  8 14:55 RUNBOOK_TODAY.md
+drwxr-xr-x@  2 elifsena  staff     64 Jan  8 15:37 screenshots
+drwxr-xr-x@  4 elifsena  staff    128 Jan  8 14:58 scripts
+
+=== lms-mobile ===
+total 736
+drwxr-xr-x@  11 elifsena  staff     352 Jan  8 14:53 .
+drwxr-xr-x@  16 elifsena  staff     512 Jan  8 15:37 ..
+-rw-r--r--@   1 elifsena  staff     440 Oct 26  1985 .gitignore
+-rw-r--r--@   1 elifsena  staff     691 Jan  8 14:15 app.json
+-rw-r--r--@   1 elifsena  staff   13091 Jan  8 14:40 App.tsx
+drwxr-xr-x@   6 elifsena  staff     192 Jan  8 14:15 assets
+-rw-r--r--@   1 elifsena  staff     307 Oct 26  1985 index.ts
+drwxr-xr-x@ 363 elifsena  staff   11616 Jan  8 14:53 node_modules
+-rw-r--r--@   1 elifsena  staff  335874 Jan  8 14:53 package-lock.json
+-rw-r--r--@   1 elifsena  staff     553 Jan  8 14:53 package.json
+-rw-r--r--@   1 elifsena  staff     431 Jan  8 15:14 tsconfig.json
+
+=== lms-desktop ===
+total 8
+drwxr-xr-x@  7 elifsena  staff   224 Jan  8 14:17 .
+drwxr-xr-x@ 16 elifsena  staff   512 Jan  8 15:37 ..
+drwxr-xr-x@  4 elifsena  staff   128 Jan  5 21:45 assets
+-rw-r--r--@  1 elifsena  staff  1691 Jan  5 21:46 package.json
+drwxr-xr-x@  2 elifsena  staff    64 Jan  5 21:42 resources
+drwxr-xr-x@  4 elifsena  staff   128 Jan  5 21:42 scripts
+drwxr-xr-x@  6 elifsena  staff   192 Jan  5 21:44 src
+
+=== Backend running? ===
+COMMAND   PID     USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    37899 elifsena   12u  IPv6 0xef0dd02f5d924b13      0t0  TCP *:hbci (LISTEN)

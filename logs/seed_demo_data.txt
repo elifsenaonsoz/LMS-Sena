@@ -1,0 +1,34 @@
+╔════════════════════════════════════════╗
+║      LMS Demo Data Seeder              ║
+╚════════════════════════════════════════╝
+
+1. Creating/verifying demo users...
+   ✓ exists: admin_demo@example.com (ADMIN)
+   ✓ exists: instructor_demo@example.com (INSTRUCTOR)
+   ✓ exists: student_demo@example.com (STUDENT)
+
+2. Creating demo courses...
+   ✓ YZM212 Makine Öğrenmesi (ID: 37)
+   ✓ YZM214 Optimizasyona Giriş (ID: 38)
+   ✓ YZM216 Veri Tabanı Yönetim Sistemleri (ID: 39)
+
+3. Creating exams for course ID 37...
+   ✓ Vize Deneme Sınavı (ID: 38)
+   ✓ OMR Demo Sınavı (25 Soru) (ID: 39)
+   ✓ Final Deneme Sınavı (SEB) (ID: 40)
+
+4. Creating 25 MCQ questions for OMR exam (ID: 39)...
+   ✓ Created 25 questions
+   📋 Answer Key: A,B,C,A,B,A,C,B,A,C,B,A,A,B,A,A,C,A,B,A,C,A,A,A,B
+
+╔════════════════════════════════════════╗
+║            SEED COMPLETE               ║
+╚════════════════════════════════════════╝
+
+Demo Users:
+  ADMIN        admin_demo@example.com / Admin123!
+  INSTRUCTOR   instructor_demo@example.com / Instructor123!
+  STUDENT      student_demo@example.com / Student123!
+
+Courses: 3
+OMR Exam ID: 39

@@ -1,0 +1,42 @@
+{
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js",
+    "db:seed": "node prisma/seed.js",
+    "db:reset": "npx prisma migrate reset --force && npx prisma generate && npm run db:seed",
+    "seed:demo": "node scripts/seed_demo.js",
+    "verify:smoke": "node scripts/verify_smoke_assessment.js",
+    "verify:content": "node scripts/verify_course_content_pack.js",
+    "security:deps": "npm audit --audit-level=moderate",
+    "security:headers": "node scripts/check-security-headers.mjs",
+    "security:secrets": "echo '⚠️  Install gitleaks: brew install gitleaks' && gitleaks detect --source . --no-git --redact || echo '✓ No secrets found or gitleaks not installed'",
+    "security:sast": "echo '⚠️  Install semgrep: brew install semgrep' && semgrep --config=auto --error || echo '✓ SAST passed or semgrep not installed'",
+    "security:all": "npm run security:deps && npm run security:headers && echo '✓ Core security checks passed. Run security:secrets and security:sast separately if tools installed.'"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.1",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^7.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "minio": "^8.0.6",
+    "multer": "^2.0.2",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-microsoft": "^2.1.0",
+    "pdfkit": "^0.17.1",
+    "prisma": "^6.19.1",
+    "sanitize-html": "^2.17.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

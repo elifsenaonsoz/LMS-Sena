@@ -1,0 +1,85 @@
+{
+  "name": "lms-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development ELECTRON_DISABLE_SECURITY_WARNINGS=true electron .",
+    "build:web": "node scripts/build_web.js",
+    "dist": "npm run build:web && electron-builder",
+    "verify:desktop": "node scripts/verify_desktop_pack.js"
+  },
+  "dependencies": {
+    "@electron/remote": "^2.1.3",
+    "electron-log": "^5.3.0",
+    "electron-prompt": "^1.7.0",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.4.0",
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^32.1.2",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.example.lms",
+    "productName": "LMS Desktop",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "resources/web/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/web",
+        "to": "resources/web"
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "hardenedRuntime": true,
+      "entitlements": "assets/entitlements.mac.plist",
+      "entitlementsInherit": "assets/entitlements.mac.plist",
+      "gatekeeperAssess": false,
+      "identity": null
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://example.com/updates"
+      }
+    ]
+  }
+}

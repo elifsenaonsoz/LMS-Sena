@@ -1,0 +1,426 @@
+=== BACKEND START Thu Jan  8 14:12:23 +03 2026 ===
+
+> dev
+> nodemon app.js
+
+[33m[nodemon] 3.1.11[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node app.js`[39m
+[dotenv@17.2.3] injecting env (3) from .env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
+✓ JWT_SECRET loaded (expires in: 7d )
+Server listening on http://localhost:3000
+[dotenv@17.2.3] injecting env (3) from .env -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+✓ JWT_SECRET loaded (expires in: 7d )
+Server listening on http://localhost:3000
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T11:14:06.011Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T11:14:06.117Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T11:14:43.397Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T11:17:37.564Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'curl/8.7.1',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T11:39:33.872Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T11:58:39.066Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T11:58:39.171Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 1,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"instructor_test@test.com"}',
+  timestamp: 2026-01-08T12:03:08.719Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 4,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'curl/8.7.1',
+  details: '{"email":"admin_demo@example.com"}',
+  timestamp: 2026-01-08T12:10:39.146Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T12:13:38.528Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T12:13:38.639Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T12:14:13.975Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T12:14:14.063Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 3,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"admin@test.com"}',
+  timestamp: 2026-01-08T12:18:35.173Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T12:19:53.749Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T12:19:53.827Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 1,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"instructor_test@test.com"}',
+  timestamp: 2026-01-08T12:20:34.771Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T12:45:20.475Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T12:45:20.562Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T12:46:46.657Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T12:46:46.732Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 3,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"admin@test.com"}',
+  timestamp: 2026-01-08T12:49:11.164Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 2,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"student2@test.com"}',
+  timestamp: 2026-01-08T12:52:53.810Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 3,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"admin@test.com"}',
+  timestamp: 2026-01-08T13:00:07.866Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 3,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"admin@test.com"}',
+  timestamp: 2026-01-08T13:12:29.228Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T13:12:57.158Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T13:12:57.255Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 4,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"admin_demo@example.com"}',
+  timestamp: 2026-01-08T13:16:15.177Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T13:16:15.237Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T13:16:15.296Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T13:16:49.454Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T13:16:49.525Z
+}
+[AUDIT] LOGIN_FAILED {
+  eventType: 'LOGIN_FAILED',
+  userId: null,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"onsozelifsena@gmail.com","reason":"Invalid credentials"}',
+  timestamp: 2026-01-08T13:17:51.112Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 34,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"onsozelifsena@gmail.com"}',
+  timestamp: 2026-01-08T13:17:54.302Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 3,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15',
+  details: '{"email":"admin@test.com"}',
+  timestamp: 2026-01-08T13:19:37.097Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 4,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"admin_demo@example.com"}',
+  timestamp: 2026-01-08T13:21:02.517Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T13:21:02.579Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T13:21:02.636Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 4,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"admin_demo@example.com"}',
+  timestamp: 2026-01-08T13:27:42.392Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 5,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"instructor_demo@example.com"}',
+  timestamp: 2026-01-08T13:27:42.453Z
+}
+[AUDIT] LOGIN_SUCCESS {
+  eventType: 'LOGIN_SUCCESS',
+  userId: 6,
+  targetId: null,
+  targetType: null,
+  ip: '::1',
+  userAgent: 'node',
+  details: '{"email":"student_demo@example.com"}',
+  timestamp: 2026-01-08T13:27:42.510Z
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "Exam" ADD COLUMN IF NOT EXISTS "blueprint_json" JSONB;

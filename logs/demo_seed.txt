@@ -1,0 +1,28 @@
+=== Seed Demo OMR Exam ===
+
+1. Logging in as instructor...
+✅ Logged in as: Demo Instructor
+
+2. Getting/creating course...
+✅ Created new course ID: 29
+
+3. Creating OMR demo exam (25 questions)...
+✅ Created exam ID: 30
+
+4. Adding 25 questions...
+   Added: 1/25   Added: 2/25   Added: 3/25   Added: 4/25   Added: 5/25   Added: 6/25   Added: 7/25   Added: 8/25   Added: 9/25   Added: 10/25   Added: 11/25   Added: 12/25   Added: 13/25   Added: 14/25   Added: 15/25   Added: 16/25   Added: 17/25   Added: 18/25   Added: 19/25   Added: 20/25   Added: 21/25   Added: 22/25   Added: 23/25   Added: 24/25   Added: 25/25
+✅ Added 25 questions
+
+=== Demo Exam Created ===
+Exam ID: 30
+Exam Title: OMR Demo Sınavı 1767870883409
+Course ID: 29
+Questions: 25
+
+Cevap Anahtarı (OMR için):
+1:B 2:B 3:C 4:C 5:C 6:C 7:C 8:B 9:C 10:C 11:B 12:C 13:C 14:B 15:C 16:B 17:C 18:C 19:B 20:B 21:A 22:C 23:B 24:A 25:B
+
+Kullanım:
+POST /api/omrNEW/grade
+  - file: optik tarama dosyası
+  - examId: 30

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Device Check</title>
+    <style>
+      body { margin: 0; font-family: "Georgia", serif; background: #f3f2ef; color: #222; }
+      header { padding: 16px 20px; background: #fff; border-bottom: 1px solid #e7e2d8; }
+      main { padding: 20px; display: grid; gap: 16px; }
+      .card { background: #fff; border: 1px solid #ece5d7; border-radius: 8px; padding: 16px; }
+      video { width: 100%; border-radius: 8px; background: #000; }
+      canvas { width: 100%; height: 24px; }
+      .status { font-size: 12px; color: #6d5f46; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Device Check</h1>
+      <div class="status" id="status">Initializing...</div>
+    </header>
+    <main>
+      <div class="card">
+        <h3>Camera Preview</h3>
+        <video id="video" autoplay playsinline muted></video>
+      </div>
+      <div class="card">
+        <h3>Microphone Level</h3>
+        <canvas id="meter" width="600" height="24"></canvas>
+      </div>
+    </main>
+    <script>
+      const statusEl = document.getElementById("status");
+      const video = document.getElementById("video");
+      const meter = document.getElementById("meter");
+      const ctx = meter.getContext("2d");
+
+      const drawLevel = (level) => {
+        ctx.clearRect(0, 0, meter.width, meter.height);
+        ctx.fillStyle = "#e3dcc9";
+        ctx.fillRect(0, 0, meter.width, meter.height);
+        ctx.fillStyle = "#5a8b5a";
+        ctx.fillRect(0, 0, meter.width * level, meter.height);
+      };
+
+      const start = async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          video.srcObject = stream;
+
+          const audioContext = new AudioContext();
+          const source = audioContext.createMediaStreamSource(stream);
+          const analyser = audioContext.createAnalyser();
+          analyser.fftSize = 512;
+          source.connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+
+          const tick = () => {
+            analyser.getByteFrequencyData(data);
+            const avg = data.reduce((sum, v) => sum + v, 0) / data.length;
+            drawLevel(Math.min(avg / 255, 1));
+            requestAnimationFrame(tick);
+          };
+
+          tick();
+          statusEl.textContent = "Camera and microphone active.";
+        } catch (err) {
+          statusEl.textContent = "Unable to access camera or microphone.";
+        }
+      };
+
+      start();
+    </script>
+  </body>
+</html>

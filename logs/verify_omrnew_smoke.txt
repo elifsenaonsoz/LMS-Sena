@@ -1,0 +1,50 @@
+1. Checking Python installation...
+✅ Found Python: /Users/elifsena/Desktop/Savas_Final/lms-backend/.venv/bin/python3
+
+2. Checking worker.py...
+✅ Worker found
+
+3. Checking Python dependencies...
+✅ OpenCV, PyMuPDF, NumPy installed
+
+4. Looking for test fixture...
+✅ Found fixture: optik_sample.jpg
+
+5. Running OMR worker (DEBUG mode)...
+   Debug output:
+   [DEBUG] ROI px: x=465, y=86, w=211, h=1261
+   [DEBUG] Hough circles: raw=440, filtered=248 (param2=20, r~12.0)
+   [DEBUG] Row clusters (circles): 92 (tol_y=6.0, med_dy=2.4)
+   [DEBUG] Built rows: 42 (options=5)
+   
+✅ Worker completed
+
+6. Verifying outputs...
+   ✓ result.json: 533966 bytes
+   ✓ preview.png: 2863041 bytes
+   ✓ warped.png: 2854245 bytes
+   ✓ roi_boxes.png: 2863041 bytes
+   ✓ answers_roi.png: 535272 bytes
+
+7. Validating result.json...
+   Total answers: 25
+   Marked: 23
+   Blank: 1
+   Ambiguous: 1
+   ROI: x=465, y=86, w=211, h=1261
+   ROI normalized: x=0.43950850661625707, y=0.0599721059972106
+
+   First 5 answers:
+     Q1: D (conf: 60%)
+     Q2: E (conf: 16%)
+     Q3: D (conf: 43%)
+     Q4: E (conf: 42%)
+     Q5: C (conf: 61%)
+
+8. Saving evidence to logs/...
+   ✓ Copied to logs/omr_*.{json,png}
+
+=== Smoke Test PASSED ===
+Output directory: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767924251979
+Preview: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767924251979/preview.png
+ROI boxes: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767924251979/roi_boxes.png

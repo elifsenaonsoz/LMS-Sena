@@ -1,0 +1,14 @@
+
+> lms-frontend@0.0.0 dev
+> vite
+
+
+  VITE v7.3.0  ready in 166 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+15:11:17 [vite] (client) hmr update /src/pages/InstructorPage.jsx
+15:11:34 [vite] (client) hmr update /src/pages/InstructorPage.jsx
+15:12:46 [vite] (client) page reload src/i18n/locales/tr.json
+15:39:17 [vite] (client) hmr update /src/pages/LoginPage.jsx
+15:40:06 [vite] (client) hmr update /src/pages/LoginPage.css

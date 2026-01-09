@@ -1,0 +1,27 @@
+
+> lms-frontend@0.0.0 build
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 175 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                0.13 kB
+dist/manifest.webmanifest         0.25 kB
+dist/index.html                   0.58 kB │ gzip:   0.34 kB
+dist/assets/index-BEbgXpzT.css   64.89 kB │ gzip:   9.87 kB
+dist/assets/index-B0joOhGG.js   535.98 kB │ gzip: 160.79 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 705ms
+
+PWA v1.2.0
+mode      generateSW
+precache  10 entries (590.08 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-8c29f6e4.js

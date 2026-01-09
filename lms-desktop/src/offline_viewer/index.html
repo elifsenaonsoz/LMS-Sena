@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline Viewer</title>
+    <style>
+      body { font-family: "Georgia", serif; margin: 0; background: #f4f1e8; color: #222; }
+      header { padding: 20px 24px; background: #fff8e7; border-bottom: 1px solid #e7dcc4; }
+      main { padding: 20px 24px; }
+      .row { display: flex; gap: 16px; flex-wrap: wrap; }
+      .card { background: #fff; border: 1px solid #eee2cc; padding: 16px; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.05); }
+      .module { margin-top: 12px; }
+      .item { padding: 8px 0; border-bottom: 1px dashed #e3d4b8; }
+      .item:last-child { border-bottom: none; }
+      .tag { font-size: 12px; color: #6b5e48; text-transform: uppercase; letter-spacing: 0.08em; }
+      button { padding: 6px 10px; border-radius: 6px; border: 1px solid #d6c8a6; background: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="tag">Offline Viewer</div>
+      <h1>Cached Course Content</h1>
+    </header>
+    <main>
+      <div id="courseList" class="row"></div>
+      <div id="courseDetail" class="card" style="margin-top: 20px; display: none;"></div>
+    </main>
+    <script>
+      const courseList = document.getElementById("courseList");
+      const courseDetail = document.getElementById("courseDetail");
+
+      const renderCourse = (course) => {
+        courseDetail.style.display = "block";
+        courseDetail.innerHTML = "";
+        const title = document.createElement("h2");
+        title.textContent = `Course ${course.courseId}`;
+        courseDetail.appendChild(title);
+
+        const updated = document.createElement("div");
+        updated.className = "tag";
+        updated.textContent = `Synced ${course.syncedAt || ""}`;
+        courseDetail.appendChild(updated);
+
+        (course.modules || []).forEach((mod) => {
+          const moduleEl = document.createElement("div");
+          moduleEl.className = "module";
+          moduleEl.innerHTML = `<h3>${mod.title}</h3>`;
+          (mod.items || []).forEach((item) => {
+            const itemEl = document.createElement("div");
+            itemEl.className = "item";
+            const type = document.createElement("div");
+            type.className = "tag";
+            type.textContent = item.type || "";
+            const name = document.createElement("div");
+            name.textContent = item.title || "Untitled";
+            itemEl.appendChild(type);
+            itemEl.appendChild(name);
+
+            if (item.content) {
+              const content = document.createElement("div");
+              content.innerHTML = item.content;
+              itemEl.appendChild(content);
+            }
+
+            if (item.url) {
+              const link = document.createElement("button");
+              link.textContent = "Open";
+              link.onclick = () => window.desktop.openExternal(item.url);
+              itemEl.appendChild(link);
+            }
+
+            moduleEl.appendChild(itemEl);
+          });
+          courseDetail.appendChild(moduleEl);
+        });
+      };
+
+      const loadCourses = async () => {
+        const courses = await window.desktop.getOfflineCourses();
+        courseList.innerHTML = "";
+        if (!courses.length) {
+          courseList.textContent = "No cached courses yet.";
+          return;
+        }
+        courses.forEach((course) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          const title = document.createElement("div");
+          title.textContent = `Course ${course.id}`;
+          const btn = document.createElement("button");
+          btn.textContent = "Open";
+          btn.onclick = async () => {
+            const detail = await window.desktop.getOfflineCourse(course.id);
+            if (detail) renderCourse(detail);
+          };
+          card.appendChild(title);
+          card.appendChild(btn);
+          courseList.appendChild(card);
+        });
+      };
+
+      loadCourses();
+    </script>
+  </body>
+</html>

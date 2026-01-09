@@ -1,0 +1,30 @@
+=== SEB Flow Verification ===
+
+1. Logging in as instructor...
+✅ Logged in as instructor: Demo Instructor
+
+2. Creating SEB-required exam...
+✅ Created SEB exam ID: 29, sebRequired: true
+
+3. Adding questions to exam...
+✅ Question added
+
+4. Getting SEB config...
+✅ SEB config received:
+   startUrl: http://localhost:5173/#/student?examId=29
+   examId: 29
+
+5. Logging in as student...
+✅ Logged in as student: Demo Student
+
+6. Testing start WITHOUT SEB header (should fail)...
+✅ Correctly blocked: SEB_REQUIRED
+
+7. Testing start WITH SEB header...
+   ✅ Exam unlocked with password
+✅ Started with SEB! AttemptId: 17
+
+8. Testing SEB password reset...
+✅ SEB password reset successful
+
+=== SEB Verification Complete ===

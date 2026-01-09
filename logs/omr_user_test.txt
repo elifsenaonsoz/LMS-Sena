@@ -1,0 +1,64 @@
+=== OMR NEW Smoke Test v2 ===
+
+1. Checking Python installation...
+✅ Found Python: python3
+
+2. Checking worker.py...
+✅ Worker found
+
+3. Checking Python dependencies...
+✅ OpenCV, PyMuPDF, NumPy installed
+
+4. Looking for test fixture...
+✅ Found fixture: optik_user_test.png
+
+5. Running OMR worker (DEBUG mode)...
+   Debug output:
+   === OMR Worker Debug ===
+   Input: /Users/elifsena/Desktop/Savas_Final/fixtures/optik_user_test.png
+   Page detected: True
+   Image size: 288x25
+   Answers ROI: x=116, y=1, w=161, h=22
+   Normalized: x=0.403, y=0.040, w=0.559, h=0.880
+   Options: ['A', 'B', 'C', 'D', 'E'] (5)
+   Questions: 1-25 (25 answers)
+   Results: 1 marked, 24 blank, 24 ambiguous
+   Best offset: (-0.03, -0.03)
+   Metric score: 1.631
+   
+   
+✅ Worker completed
+
+6. Verifying outputs...
+   ✓ result.json: 23191 bytes
+   ✓ preview.png: 1432 bytes
+   ✓ warped.png: 779 bytes
+   ✓ roi_boxes.png: 1160 bytes
+   ✓ answers_roi.png: 170 bytes
+
+7. Validating result.json...
+   Total answers: 25
+   Marked: 1
+   Blank: 24
+   Ambiguous: 24
+   ROI: x=116, y=1, w=161, h=22
+   ROI normalized: x=0.4028, y=0.04
+
+   First 5 answers:
+     Q1: — (conf: 62% AMBIG)
+     Q2: E (conf: 100%)
+     Q3: — (conf: 62% AMBIG)
+     Q4: — (conf: 62% AMBIG)
+     Q5: — (conf: 62% AMBIG)
+
+8. Saving evidence to logs/...
+   ✓ Copied to logs/omr_*.{json,png}
+
+=== Smoke Test PASSED ===
+Output directory: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767879908498
+Preview: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767879908498/preview.png
+ROI boxes: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767879908498/roi_boxes.png
+
+To view outputs:
+  open "/var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767879908498/preview.png"
+  open "/var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767879908498/roi_boxes.png"

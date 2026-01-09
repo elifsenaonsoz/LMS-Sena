@@ -1,0 +1,780 @@
+/* ============================================
+   EXAM TAKING PAGE - Calm, Distraction-Free
+   ============================================ */
+
+.exam-taking {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+}
+
+.exam-taking--loading,
+.exam-taking--error {
+    display: grid;
+    place-items: center;
+    padding: var(--space-8);
+}
+
+.exam-error {
+    text-align: center;
+    max-width: 400px;
+}
+
+.exam-error h2 {
+    margin-bottom: var(--space-3);
+}
+
+.exam-error p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-5);
+}
+
+/* ============================================
+   WARNING BANNER (Camera Disconnected)
+   ============================================ */
+
+.exam-warning-banner {
+    background: var(--warning-bg, #fef3c7);
+    color: var(--warning-text, #92400e);
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+    font-size: var(--text-small);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+/* ============================================
+   TOAST (Network Warning)
+   ============================================ */
+
+.exam-toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    box-shadow: var(--shadow-lg);
+    font-size: var(--text-small);
+    z-index: 1000;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ============================================
+   HEADER (Sticky)
+   ============================================ */
+
+.exam-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-5);
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(8px);
+}
+
+.exam-header__left {
+    flex: 1;
+}
+
+.exam-header__title {
+    font-size: var(--text-subhead);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.exam-header__center {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.exam-header__right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ============================================
+   TIMER
+   ============================================ */
+
+.exam-timer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono, monospace);
+    font-size: var(--text-subhead);
+    font-weight: var(--weight-medium);
+    color: var(--text-primary);
+}
+
+.exam-timer.warning {
+    color: var(--warning);
+}
+
+.exam-timer.critical {
+    color: var(--warning);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exam-timer.critical {
+        animation: none;
+        font-weight: var(--weight-bold);
+    }
+}
+
+.exam-timer__icon {
+    font-size: var(--text-body);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+.exam-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.exam-progress__bar {
+    display: flex;
+    gap: 2px;
+}
+
+.exam-progress__segment {
+    width: 12px;
+    height: 6px;
+    background: var(--bg-inset);
+    border-radius: 1px;
+    transition: background-color var(--transition-fast);
+}
+
+.exam-progress__segment.filled {
+    background: var(--accent);
+}
+
+.exam-progress__segment.answered {
+    background: var(--success);
+}
+
+.exam-progress__text {
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+    font-weight: var(--weight-medium);
+}
+
+/* ============================================
+   CAMERA INDICATOR
+   ============================================ */
+
+.exam-camera {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-small);
+    color: var(--text-muted);
+}
+
+.exam-camera__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: background-color var(--transition-fast);
+}
+
+.exam-camera.active .exam-camera__dot {
+    background: var(--success);
+}
+
+/* ============================================
+   MAIN QUESTION AREA
+   ============================================ */
+
+.exam-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+}
+
+.exam-question {
+    width: 100%;
+    max-width: 700px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-sm);
+}
+
+.exam-question__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.exam-question__number {
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.exam-question__points {
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+}
+
+.exam-question__text {
+    font-size: var(--text-lg, 18px);
+    line-height: 1.6;
+    margin-bottom: var(--space-5);
+}
+
+/* ============================================
+   ANSWER OPTIONS (MCQ / T-F)
+   ============================================ */
+
+.exam-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.exam-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+    font-size: var(--text-body);
+    color: var(--text-primary);
+}
+
+.exam-option:hover {
+    background: var(--bg-inset);
+    border-color: var(--border-emphasis);
+}
+
+.exam-option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.exam-option.selected {
+    background: var(--accent-subtle, rgba(99, 102, 241, 0.1));
+    border-color: var(--accent);
+}
+
+.exam-option__radio {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+    width: 24px;
+    text-align: center;
+}
+
+.exam-option.selected .exam-option__radio {
+    color: var(--accent);
+}
+
+/* ============================================
+   TEXT ANSWERS
+   ============================================ */
+
+.exam-textarea {
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: var(--text-body);
+    color: var(--text-primary);
+    resize: vertical;
+    transition: border-color var(--transition-fast);
+}
+
+.exam-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* ============================================
+   FOOTER NAVIGATION
+   ============================================ */
+
+.exam-footer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-5);
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    gap: var(--space-4);
+}
+
+.exam-footer__drawer-toggle {
+    padding: var(--space-2) var(--space-3);
+}
+
+.exam-footer__nav {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.exam-footer__submit {
+    margin-left: auto;
+}
+
+/* ============================================
+   QUESTION DRAWER
+   ============================================ */
+
+.exam-drawer {
+    position: fixed;
+    bottom: 60px;
+    left: var(--space-4);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-4);
+    z-index: 200;
+    min-width: 280px;
+    animation: slideUp 0.2s ease-out;
+}
+
+.exam-drawer__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.exam-drawer__header h3 {
+    margin: 0;
+    font-size: var(--text-body);
+}
+
+.exam-drawer__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.exam-drawer__item {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.exam-drawer__item:hover {
+    background: var(--bg-inset);
+}
+
+.exam-drawer__item.current {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.exam-drawer__item.answered {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+}
+
+.exam-drawer__legend {
+    display: flex;
+    gap: var(--space-4);
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+}
+
+.exam-drawer__legend .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    margin-right: var(--space-1);
+    vertical-align: middle;
+}
+
+.exam-drawer__legend .dot.answered {
+    background: var(--success);
+}
+
+.exam-drawer__legend .dot.current {
+    background: var(--accent);
+}
+
+/* ============================================
+   SUBMIT MODAL
+   ============================================ */
+
+.exam-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--space-4);
+}
+
+.exam-modal {
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    max-width: 420px;
+    width: 100%;
+    box-shadow: var(--shadow-xl);
+}
+
+.exam-modal h2 {
+    margin: 0 0 var(--space-3) 0;
+}
+
+.exam-modal p {
+    margin: 0 0 var(--space-3) 0;
+    color: var(--text-secondary);
+}
+
+.exam-modal__progress {
+    color: var(--text-primary);
+}
+
+.exam-modal__warning {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+}
+
+.exam-modal__actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-end;
+    margin-top: var(--space-5);
+}
+
+/* ============================================
+   ACCESSIBILITY: SCREEN READER ONLY
+   ============================================ */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.exam-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: var(--space-8);
+}
+
+/* ============================================
+   NOT_STARTED STATE (Exam Start Card)
+   ============================================ */
+
+.exam-taking--not-started,
+.exam-taking--camera-check,
+.exam-taking--submitted,
+.exam-taking--locked {
+    display: grid;
+    place-items: center;
+    padding: var(--space-8);
+}
+
+.exam-start-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.exam-start-card__icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+.exam-start-card h1 {
+    margin: 0 0 var(--space-4) 0;
+    font-size: var(--text-heading);
+}
+
+.exam-start-card__details {
+    margin-bottom: var(--space-5);
+}
+
+.exam-start-card__row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.exam-start-card__helper {
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+    margin-bottom: var(--space-5);
+}
+
+.btn-lg {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-body);
+}
+
+/* ============================================
+   CAMERA_CHECK STATE
+   ============================================ */
+
+.camera-check {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+}
+
+.camera-check h2 {
+    margin: 0 0 var(--space-4) 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.camera-check__preview {
+    position: relative;
+    background: var(--bg-inset);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--space-4);
+    aspect-ratio: 4/3;
+}
+
+.camera-check__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-check__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: var(--text-body);
+}
+
+.camera-check__overlay--error {
+    color: var(--warning);
+}
+
+.camera-check__selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.camera-check__selector select {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+}
+
+.camera-check__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-small);
+}
+
+.camera-check__status .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.camera-check__status .status-dot.active {
+    background: var(--success);
+}
+
+.camera-check__status .status-dot.connecting {
+    background: var(--warning);
+}
+
+.camera-check__status .status-dot.error {
+    background: var(--text-muted);
+}
+
+.camera-check__helper {
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+    margin-bottom: var(--space-4);
+}
+
+.camera-check__actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+/* ============================================
+   SUBMITTED STATE
+   ============================================ */
+
+.exam-submitted {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.exam-submitted__icon {
+    font-size: 64px;
+    color: var(--success);
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+.exam-submitted h1 {
+    margin: 0 0 var(--space-3) 0;
+    color: var(--success);
+}
+
+.exam-submitted__message {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.exam-submitted__details {
+    margin-bottom: var(--space-5);
+}
+
+.exam-submitted__row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ============================================
+   LOCKED STATE
+   ============================================ */
+
+.exam-locked {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.exam-locked__icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+.exam-locked h1 {
+    margin: 0 0 var(--space-3) 0;
+}
+
+.exam-locked p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+}
+
+.exam-locked__helper {
+    font-size: var(--text-small);
+    margin-bottom: var(--space-5);
+}

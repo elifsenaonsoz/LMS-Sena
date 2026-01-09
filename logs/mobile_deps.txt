@@ -1,0 +1,10 @@
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+
+added 703 packages, and audited 704 packages in 49s
+
+56 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities

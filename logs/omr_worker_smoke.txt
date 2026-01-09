@@ -1,0 +1,19 @@
+=== OMR NEW Smoke Test ===
+
+1. Checking Python installation...
+✅ Found Python: python3
+
+2. Checking worker.py...
+✅ Worker found: /Users/elifsena/Desktop/Savas_Final/lms-backend/backend/omrNEW/worker.py
+
+3. Looking for test fixture...
+⚠️ No fixture file found in fixtures directory.
+   Please add optik_sample.jpg to /fixtures/ folder.
+   Skipping worker execution test.
+
+4. Checking Python dependencies...
+✅ OpenCV and PyMuPDF installed
+
+=== Smoke Test Partial Pass ===
+Worker infrastructure OK, but no fixture to test.
+

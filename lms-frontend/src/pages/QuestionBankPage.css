@@ -1,0 +1,164 @@
+/* Question Bank Page Styles */
+
+.qb-page {
+    max-width: 1200px;
+}
+
+.qb-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.qb-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.qb-search-row .input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.qb-search-row .select {
+    min-width: 140px;
+}
+
+.qb-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.qb-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.qb-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    transition: all var(--transition-fast);
+}
+
+.qb-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.qb-item__check {
+    padding-top: var(--space-1);
+}
+
+.qb-item__check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.qb-item__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.qb-item__text {
+    font-weight: 500;
+    margin-bottom: var(--space-2);
+    word-break: break-word;
+}
+
+.qb-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.qb-item__actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-shrink: 0;
+}
+
+.qb-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    background: var(--surface-elevated);
+    color: var(--text-secondary);
+}
+
+.badge--outline {
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+}
+
+/* Text utilities */
+.text-danger {
+    color: var(--danger, #dc2626);
+}
+
+/* Modal improvements */
+.modal {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal .stack {
+    gap: var(--space-4);
+}
+
+.modal .stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .qb-search-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .qb-search-row .input,
+    .qb-search-row .select {
+        width: 100%;
+    }
+
+    .qb-item {
+        flex-direction: column;
+    }
+
+    .qb-item__actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

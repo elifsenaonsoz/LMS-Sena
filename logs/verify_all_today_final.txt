@@ -1,0 +1,42 @@
+=== LMS Verify All ( 8 Oca 2026 Per +03 16:16:49) ===
+
+1. Backend health check...
+   {"ok":true,"ts":1767878209339}
+   ✅ Backend OK
+
+2. SEB flow verify...
+
+8. Testing SEB password reset...
+✅ SEB password reset successful
+
+=== SEB Verification Complete ===
+   ✅ SEB OK
+
+3. OMR smoke test...
+   ✓ Copied to logs/omr_*.{json,png}
+
+=== Smoke Test PASSED ===
+Output directory: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767878209569
+Preview: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767878209569/preview.png
+ROI boxes: /var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767878209569/roi_boxes.png
+
+To view outputs:
+  open "/var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767878209569/preview.png"
+  open "/var/folders/gg/3khq35r52z56y6c1cg0np9xh0000gn/T/omrnew_smoke_1767878209569/roi_boxes.png"
+   ✅ OMR OK
+
+4. Frontend build...
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 646ms
+
+PWA v1.2.0
+mode      generateSW
+precache  10 entries (603.24 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-8c29f6e4.js
+   ✅ Frontend build OK
+
+=== ALL SMOKE TESTS PASSED ===
+Evidence in: logs/

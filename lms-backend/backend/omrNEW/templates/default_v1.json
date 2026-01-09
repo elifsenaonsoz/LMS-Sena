@@ -1,0 +1,19 @@
+{
+    "name": "Standard 20 Questions",
+    "numQuestions": 20,
+    "numOptions": 5,
+    "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+    ],
+    "sheetType": "A-E",
+    "answers_main": {
+        "x": 0.44,
+        "y": 0.06,
+        "w": 0.20,
+        "h": 0.88
+    }
+}
